@@ -575,8 +575,14 @@ class TestDataAndSchemas(unittest.TestCase):
                 self.assertTrue((ROOT / f).exists(), f)
 
 
+# Hardening files are repository tooling, not part of the skill (see the submission set).
+REPO_INFRA = (".git", ".githooks", ".github", ".gitignore", "CLAUDE.md")
+
+
 def skill_files():
     for p in ROOT.rglob("*"):
+        if p.relative_to(ROOT).parts[0] in REPO_INFRA:
+            continue
         if p.is_file() and "__pycache__" not in p.parts:
             yield p
 
