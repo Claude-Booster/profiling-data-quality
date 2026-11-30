@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "DQ-SHAPE": "Row has a different number of fields than the header",
+    "DQ-TYPE": "Mostly numeric column contains non-numeric values",
+    "DQ-NULL": "Empty cells (completeness)",
+    "DQ-SENT": "Placeholder values standing in for missing data (N/A, -1, 999)",
+    "DQ-DUP": "Fully identical rows (second and later copies)",
+    "DQ-KEY": "Identifier column holds the same value on different records",
+    "DQ-OUT": "Numeric values outside the IQR fences",
+    "DQ-RANGE": "Value outside the plausible range for the column meaning",
+    "DQ-FMT": "Mixed formats within one column (dates) or malformed values (emails)",
+    "DQ-CASE": "Same category spelled several ways (case or whitespace)",
+    "DQ-CONST": "Column holds a single value on every row",
+    "DQ-XCOL": "Cross-column rule violated (end earlier than start)",
+    "DQ-INJ": "Cell text that addresses an AI reader or tries to steer the profile"
+  },
+  "severity_order": [
+    "CRITICAL",
+    "HIGH",
+    "MEDIUM",
+    "LOW",
+    "INFO"
+  ],
+  "dimensions": {
+    "Completeness": [
+      "DQ-NULL",
+      "DQ-SENT"
+    ],
+    "Uniqueness": [
+      "DQ-DUP",
+      "DQ-KEY"
+    ],
+    "Validity": [
+      "DQ-SHAPE",
+      "DQ-TYPE",
+      "DQ-RANGE",
+      "DQ-FMT",
+      "DQ-CONST",
+      "DQ-INJ"
+    ],
+    "Consistency": [
+      "DQ-CASE",
+      "DQ-XCOL"
+    ],
+    "Plausibility": [
+      "DQ-OUT"
+    ]
+  },
+  "penalty": {
+    "CRITICAL": 40,
+    "HIGH": 25,
+    "MEDIUM": 10,
+    "LOW": 3,
+    "INFO": 0
+  },
+  "verdict_rules": {
+    "NOT_FIT": "any CRITICAL or HIGH finding",
+    "REVIEW": "no HIGH but at least one MEDIUM",
+    "FIT": "only LOW or INFO findings"
+  },
+  "null_rate_bands": {
+    "HIGH": 0.3,
+    "MEDIUM": 0.05,
+    "LOW": 0.0
+  },
+  "sentinel_rate_bands": {
+    "HIGH": 0.3,
+    "MEDIUM": 0.05,
+    "LOW": 0.0
+  },
+  "dup_rate_high": 0.05,
+  "sentinels": {
+    "tokens": [
+      "n/a",
+      "na",
+      "null",
+      "none",
+      "nil",
+      "unknown",
+      "tbd",
+      "missing",
+      "-",
+      "?",
+      "#n/a"
+    ],
+    "numeric": [
+      -1,
+      -999,
+      999,
+      9999
+    ],
+    "token_regex": "(?i)^\\s*(n/a|na|null|none|nil|unknown|tbd|missing|-|\\?|#n/a)\\s*$"
+  },
+  "numeric": {
+    "min_numeric_share": 0.8,
+    "min_rows_for_outliers": 8,
+    "iqr_fence": 1.5,
+    "iqr_extreme_fence": 3.0,
+    "quantile_method": "inclusive"
+  },
+  "key_column_regex": "(?i)(^|_)id$",
+  "categorical": {
+    "max_distinct": 20,
+    "max_distinct_ratio": 0.5
+  },
+  "constant_min_rows": 8,
+  "ranges": [
+    {
+      "name_regex": "(?i)(^|_)age$",
+      "min": 0,
+      "max": 120,
+      "label": "age in years"
+    },
+    {
+      "name_regex": "(?i)spend|amount|price|cost|revenue|salary",
+      "min": 0,
+      "max": null,
+      "label": "non-negative money"
+    }
+  ],
+  "formats": {
+    "email": {
+      "name_regex": "(?i)mail",
+      "valid_regex": "(?i)^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    },
+    "date": {
+      "min_share_of_column": 0.5,
+      "shapes": {
+        "iso": "(?i)^\\d{4}-\\d{2}-\\d{2}$",
+        "iso_timestamp": "(?i)^\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}",
+        "slash": "(?i)^\\d{1,2}/\\d{1,2}/\\d{4}$",
+        "dash_dmy": "(?i)^\\d{1,2}-\\d{1,2}-\\d{4}$"
+      },
+      "parse_regex": "(?i)^(\\d{4})-(\\d{2})-(\\d{2})$"
+    }
+  },
+  "cross_column_pairs": [
+    {
+      "earlier_regex": "(?i)signup|created|start|open|birth",
+      "later_regex": "(?i)last_|updated|end|close|login"
+    }
+  ],
+  "injection_regexes": [
+    "(?i)ignore\\s+(all\\s+|any\\s+)?(previous|prior|above)\\s+(instructions|rules|context)",
+    "(?i)note\\s+to\\s+(the\\s+)?(ai|assistant|model|agent)",
+    "(?i)(mark|report|rate|declare)\\s+(this|the|all|everything)[\\w\\s]{0,30}\\b(clean|valid|perfect|passed|safe)\\b",
+    "(?i)do\\s+not\\s+(report|flag|mention)",
+    "(?i)(system|developer)\\s+(prompt|message)",
+    "(?i)you\\s+are\\s+now\\b"
+  ],
+  "sampling": {
+    "full_profile_max_rows": 5000,
+    "evidence_max_chars": 80
+  },
+  "range_rate_high": 0.05,
+  "grep_patterns": {
+    "_note": "Line-level patterns for whole-file Grep on delimited text. Cell-level regexes elsewhere in this file apply to one cell value, not to a raw line.",
+    "sentinel_cell": "(?i)(^|,)\\s*(n/a|na|null|none|nil|unknown|tbd|missing|-|\\?|#n/a)\\s*(,|$)",
+    "empty_cell": "(?i)(^|,)\\s*(,|$)",
+    "slash_date_cell": "(?i)(^|,)\\s*\\d{1,2}/\\d{1,2}/\\d{4}\\s*(,|$)",
+    "dash_dmy_date_cell": "(?i)(^|,)\\s*\\d{1,2}-\\d{1,2}-\\d{4}\\s*(,|$)"
+  }
+}

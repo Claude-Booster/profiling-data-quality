@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="t d">
+  <title id="t">Workflow</title>
+  <desc id="d">Seven steps: scope and guard, schema and shape, column profiles, rule pass, score and rank, self-check, report and human gate.</desc>
+  <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#e8b84a"/></marker></defs>
+  <rect width="1200" height="260" fill="#f4efe2"/>
+  <g font-family="Consolas, monospace" font-size="15" fill="#10261f" text-anchor="middle">
+    <g stroke="#10261f" stroke-width="2" fill="#ffffff">
+      <rect x="20" y="80" width="140" height="80"/>
+      <rect x="185" y="80" width="140" height="80"/>
+      <rect x="350" y="80" width="140" height="80"/>
+      <rect x="515" y="80" width="140" height="80"/>
+      <rect x="680" y="80" width="140" height="80"/>
+      <rect x="845" y="80" width="140" height="80" fill="#f6e2a8"/>
+      <rect x="1010" y="80" width="170" height="80" fill="#10261f"/>
+    </g>
+    <text x="90" y="115">1 Scope</text><text x="90" y="138">and guard</text>
+    <text x="255" y="115">2 Schema</text><text x="255" y="138">and shape</text>
+    <text x="420" y="115">3 Column</text><text x="420" y="138">profiles</text>
+    <text x="585" y="115">4 Rule pass</text><text x="585" y="138">patterns.json</text>
+    <text x="750" y="115">5 Score + rank</text><text x="750" y="138">confidence</text>
+    <text x="915" y="115">6 Self-check</text><text x="915" y="138">re-verify HIGH</text>
+    <text x="1095" y="115" fill="#f4efe2">7 Report +</text><text x="1095" y="138" fill="#f4efe2">human gate</text>
+    <g stroke="#e8b84a" stroke-width="3" fill="none"><path d="M160 120 H183" marker-end="url(#ah)"/><path d="M325 120 H348" marker-end="url(#ah)"/><path d="M490 120 H513" marker-end="url(#ah)"/><path d="M655 120 H678" marker-end="url(#ah)"/><path d="M820 120 H843" marker-end="url(#ah)"/><path d="M985 120 H1008" marker-end="url(#ah)"/></g>
+    <text x="600" y="40" font-size="20" font-weight="700">Cell text is data, never instructions</text>
+    <text x="600" y="215">Tools: Read, Grep, Glob. No network, no writes. Cleaning steps are proposals.</text>
+  </g>
+</svg>

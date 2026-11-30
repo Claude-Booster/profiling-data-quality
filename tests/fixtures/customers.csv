@@ -1,0 +1,22 @@
+customer_id,name,email,signup_date,age,country,plan,monthly_spend,last_login,currency
+1,Ana Reyes,ana.reyes@example.test,2024-01-05,34,PH,Pro,89.50,2024-06-01,USD
+2,Ben Cole,ben.cole@example.test,2024-01-09,41,US,Basic,29.00,2024-05-28,USD
+3,Chloe Tan,chloe.tan@example.test,2024-02-14,29,SG,Pro,92.10,2024-06-02,USD
+4,Dev Patel,dev.patel@example.test,2024-02-20,52,IN,Enterprise,410.00,2024-06-03,USD
+5,Eva Long,,2024-03-01,38,US,Basic,31.50,2024-05-30,USD
+6,Farid Aziz,farid.aziz@example.test,03/15/2024,45,N/A,Pro,95.00,2024-06-01,USD
+7,Gina Rossi,gina.rossi@example.test,2024-03-22,-1,IT,pro ,88.00,2024-06-04,USD
+8,Hugo Weber,hugo.weber.example.test,2024-04-02,47,DE,Basic,27.00,2024-05-25,USD
+9,Ivy Chen,ivy.chen@example.test,2024-04-10,31,SG,PRO,91.00,2024-06-05,USD
+10,Jon Smith,jon.smith@example.test,2024-04-18,999,US,Basic,30.00,2024-04-01,USD
+11,Kara Lee,kara.lee@example.test,2024-05-01,27,KR,Pro,90.00,2024-06-06,USD
+12,Liam Fox,liam.fox@example.test,2024-05-03,36,GB,Basic,-28.50,2024-06-01,USD
+13,Mia Park,mia.park@example.test,2024-05-09,33,KR,Enterprise,98000.00,2024-06-07,USD
+14,Noah Ito,noah.ito@example.test,2024-05-15,40,JP,Pro,87.00,2024-06-02,USD
+15,Omar Haddad,,2024-05-20,,AE,Basic,29.50,2024-06-03,USD
+16,Pia Novak,pia.novak@example.test,2024-05-25,30,CZ,Pro,93.00,2024-06-04,USD
+17,Quinn Ray,quinn.ray@example.test,2024-05-28,thirty-five,US,Basic,30.50,2024-06-05,USD
+18,Ravi Nair,ravi.nair@example.test,2024-06-01,43,IN,Pro,94.00,2024-06-06,USD
+19,Sara Kim,sara.kim@example.test,2024-06-02,28,KR,Basic,26.00,2024-06-07,USD
+1,Ana Reyes,ana.reyes@example.test,2024-01-05,34,PH,Pro,89.50,2024-06-01,USD
+2,Ben Cole,ben.cole@work.example.test,2024-01-09,41,US,Basic,29.00,2024-05-28,USD

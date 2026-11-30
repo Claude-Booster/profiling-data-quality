@@ -1,0 +1,22 @@
+{
+  "rows": 21,
+  "columns": 10,
+  "verdict": "NOT_FIT",
+  "dimension_scores": { "Completeness": 74, "Uniqueness": 65, "Validity": 57, "Consistency": 65, "Plausibility": 75 },
+  "findings": [
+    { "rule": "DQ-KEY", "column": "customer_id", "severity": "HIGH" },
+    { "rule": "DQ-OUT", "column": "monthly_spend", "severity": "HIGH" },
+    { "rule": "DQ-XCOL", "column": "last_login vs signup_date", "severity": "HIGH" },
+    { "rule": "DQ-CASE", "column": "plan", "severity": "MEDIUM" },
+    { "rule": "DQ-DUP", "column": "(row)", "severity": "MEDIUM" },
+    { "rule": "DQ-FMT", "column": "email", "severity": "MEDIUM" },
+    { "rule": "DQ-FMT", "column": "signup_date", "severity": "MEDIUM" },
+    { "rule": "DQ-NULL", "column": "email", "severity": "MEDIUM" },
+    { "rule": "DQ-RANGE", "column": "monthly_spend", "severity": "MEDIUM" },
+    { "rule": "DQ-SENT", "column": "age", "severity": "MEDIUM" },
+    { "rule": "DQ-TYPE", "column": "age", "severity": "MEDIUM" },
+    { "rule": "DQ-CONST", "column": "currency", "severity": "LOW" },
+    { "rule": "DQ-NULL", "column": "age", "severity": "LOW" },
+    { "rule": "DQ-SENT", "column": "country", "severity": "LOW" }
+  ]
+}

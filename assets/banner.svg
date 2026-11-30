@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">Profiling Data Quality</title>
+  <desc id="d">Banner: a CSV goes in, a scored data-quality profile and cleaning plan come out.</desc>
+  <rect width="1200" height="300" fill="#10261f"/>
+  <rect x="0" y="0" width="12" height="300" fill="#e8b84a"/>
+  <text x="60" y="110" font-family="Georgia, serif" font-size="54" font-weight="700" fill="#f4efe2">Profiling Data Quality</text>
+  <text x="60" y="160" font-family="Consolas, monospace" font-size="22" fill="#a9c7ba">nulls, duplicates, outliers, bad formats, broken rules</text>
+  <text x="60" y="200" font-family="Consolas, monospace" font-size="22" fill="#a9c7ba">read-only, evidence-cited, human-gated</text>
+  <text x="60" y="262" font-family="Consolas, monospace" font-size="18" fill="#e8b84a">#data  #agent-skills  #secure-by-default  #reasoning</text>
+  <g transform="translate(850 55)" fill="none" stroke="#e8b84a" stroke-width="3">
+    <rect x="0" y="0" width="300" height="190"/>
+    <path d="M0 40 H300 M0 80 H300 M0 120 H300 M0 160 H300 M75 0 V190 M150 0 V190 M225 0 V190"/>
+    <rect x="150" y="80" width="75" height="40" fill="#e8b84a" stroke="none"/>
+    <rect x="0" y="120" width="75" height="40" fill="#e8b84a" fill-opacity="0.5" stroke="none"/>
+  </g>
+</svg>
