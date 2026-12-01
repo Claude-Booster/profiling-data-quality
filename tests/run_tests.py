@@ -602,14 +602,14 @@ class TestSkillValidator(unittest.TestCase):
             self.assertNotIn(bad, name)
 
     def test_description(self):
-        m = re.search(r"^description: >-\n((?:  .+\n)+)", self.fm + "\n", re.M)
-        desc = " ".join(x.strip() for x in m.group(1).splitlines())
+        m = re.search(r"^description: (.+)$", self.fm, re.M)
+        desc = m.group(1).strip()
         self.assertLessEqual(len(desc), 1024)
         self.assertNotRegex(desc, r"[<>]")
         self.assertIn("Use when", desc)
 
     def test_allowed_tools_match_spec(self):
-        m = re.search(r"^allowed-tools: \[(.*?)\]", self.fm, re.M)
+        m = re.search(r"^allowed-tools: (.+)$", self.fm, re.M)
         self.assertEqual([t.strip() for t in m.group(1).split(",")], SPEC_TOOLS)
 
     def test_owner_set(self):
