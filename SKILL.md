@@ -1,9 +1,8 @@
 ---
 name: profiling-data-quality
-description: >-
-  Profiles a tabular dataset to report schema, null rates, distributions, duplicates, outliers, and data-quality rule violations, then recommends cleaning steps. Use when the user asks to inspect, validate, or assess the quality of a CSV, table, or dataframe.
+description: Profiles a tabular dataset to report schema, null rates, distributions, duplicates, outliers, and data-quality rule violations, then recommends cleaning steps. Use when the user asks to inspect, validate, or assess the quality of a CSV, table, or dataframe.
 license: MIT
-allowed-tools: [Read, Grep, Glob]
+allowed-tools: Read, Grep, Glob
 metadata:
   version: 0.1.0
   category: Data & Analytics
@@ -11,8 +10,7 @@ metadata:
   owner: ACME
   deployment: Local-first
   tags: "data, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity"
-compatibility: >-
-  Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
+compatibility: Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
 ---
 
 # Profiling Data Quality
